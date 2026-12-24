@@ -16,6 +16,49 @@ Tinggal copy, paste ke AI coding kamu (Claude Code, Cursor, Codex, atau yang lai
 > Tool aslinya jauh lebih lengkap, link-nya ada di tiap bagian.
 > Prompt kayak gini ngurangin kesalahan AI, bukan jaminan. Kodenya tetap kamu yang baca.
 
+## Versi pasang sekali
+
+Males paste prompt tiap mulai chat? Folder [`pasang-sekali/`](pasang-sekali/) isinya ide yang sama, tapi dipasang sekali di project-mu:
+
+| Isi | Kapan jalan | Gunanya |
+|---|---|---|
+| File aturan (`CLAUDE.md` / `AGENTS.md`) | Otomatis, tiap sesi | AI diminta nyebutin asumsinya, nulis seminimal mungkin, nunjukin hasil test |
+| `/tanya-dulu` | Kamu ketik, sebelum ngoding | AI nanya dulu sampai sepaham, belum boleh ngoding |
+| `/review-3` | Kamu ketik, sebelum merge | Review 3 putaran: bug, keamanan, test |
+
+**Cara ambil:** klik tombol hijau **Code** di atas, lalu **Download ZIP**.
+
+**Claude Code** (udah aku tes di versi 2.1.352, 24 Desember 2026, satu kali jalan per bagian di project contoh)
+
+1. Buka `pasang-sekali/claude-code/`.
+2. Copy `CLAUDE.md` dan folder `.claude/` ke folder paling atas project-mu.
+3. Udah punya `CLAUDE.md`? Jangan ditimpa. Tempel isinya di bawah yang lama.
+4. Buka Claude Code di project itu, ketik `/`. `tanya-dulu` dan `review-3` muncul di daftar.
+
+**Cursor dan Codex** (dari dokumentasi resminya per 24 Desember 2026, belum aku tes sendiri)
+
+1. Buka `pasang-sekali/cursor-codex/`.
+2. Copy `AGENTS.md` dan folder `.agents/` ke folder paling atas project-mu.
+3. Di Cursor, ketik `/tanya-dulu` diikuti permintaanmu. Di Codex, pakai `$`: `$tanya-dulu`.
+
+Folder `.claude/` dan `.agents/` biasanya tersembunyi. Di Windows: View > Hidden items. Di Mac: Cmd + Shift + titik.
+
+**Cara pakai**
+
+```text
+/tanya-dulu tambahin fitur diskon buat member
+```
+
+AI nanya per ronde, tiap pertanyaan ada saran jawabannya. Setuju? Jawab "iya". Kalau ringkasannya udah bener, bilang "sepaham", baru dia ngoding.
+
+Buat bug, tulis permintaanmu kayak biasa. File aturannya yang kerja: AI diminta nulis test yang ngulang bug-nya dulu, baru benerin.
+
+Sebelum merge, ketik `/review-3`. Mau bagian tertentu aja? Sebut file-nya: `/review-3 src/order.js`.
+
+Bonus: [checklist satu halaman](Checklist-AI-Coding.pdf) buat bagianmu sendiri, kapan ngetik perintahnya dan apa yang perlu kamu cek.
+
+Sama kayak prompt di bawah: ini ngurangin kesalahan AI, bukan jaminan. File-nya boleh kamu ubah sesukamu.
+
 ## 1. Sebelum ngoding: suruh AI nanya dulu
 
 Paste di awal chat, lalu tulis permintaanmu.
